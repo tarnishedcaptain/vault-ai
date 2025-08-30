@@ -1,6 +1,11 @@
+import type { Expense } from "@/types/record"
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "./ui/table"
 
-export const ExpenseTable = () => {
+interface ExpenseTableProps {
+  expenses: Expense[]
+}
+
+export const ExpenseTable = ({ expenses }: ExpenseTableProps) => {
   return (
     <Table className="text-base">
       <TableCaption>A list of your recent invoices.</TableCaption>
@@ -12,11 +17,17 @@ export const ExpenseTable = () => {
         </TableRow>
       </TableHeader>
       <TableBody>
-        <TableRow>
-          <TableCell className="text-normal font-medium">🚕 Transportation</TableCell>
-          <TableCell>300 AMD</TableCell>
-          <TableCell>Called Yandex in middle of night</TableCell>
-        </TableRow>
+        {
+          expenses.map(expense => (
+            <TableRow>
+              <TableRow>
+                <TableCell className="text-normal font-medium">{expense.category}</TableCell>
+                <TableCell>{expense.amount}</TableCell>
+                <TableCell>{expense.description}</TableCell>
+              </TableRow>
+            </TableRow>
+          ))
+        }
       </TableBody>
     </Table>
   )
