@@ -1,8 +1,9 @@
-import type { Expense } from "@/types/record"
+import type { Expense } from "../../../vault-backend/src/types/graphql"
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "./ui/table"
+import { categories } from "@/constants"
 
 interface ExpenseTableProps {
-  expenses: Expense[]
+  expenses: Expense[] | undefined
 }
 
 export const ExpenseTable = ({ expenses }: ExpenseTableProps) => {
@@ -18,13 +19,11 @@ export const ExpenseTable = ({ expenses }: ExpenseTableProps) => {
       </TableHeader>
       <TableBody>
         {
-          expenses.map(expense => (
-            <TableRow>
-              <TableRow>
-                <TableCell className="text-normal font-medium">{expense.category}</TableCell>
-                <TableCell>{expense.amount}</TableCell>
-                <TableCell>{expense.description}</TableCell>
-              </TableRow>
+          expenses && expenses.map(expense => (
+            <TableRow key={expense.id}>
+              <TableCell className="text-normal font-medium">{categories.find(category => category.value === expense.category)?.title}</TableCell>
+              <TableCell>{expense.amount}</TableCell>
+              <TableCell>{expense.description}</TableCell>
             </TableRow>
           ))
         }

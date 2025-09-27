@@ -1,5 +1,5 @@
 export type Expense = {
   category: string,
-  amount: number,
+  amount: string,
   description: string
 }
