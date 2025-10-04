@@ -3,7 +3,7 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
 import { categories } from "@/constants"
 
 interface ExpenseTableProps {
-  expenses: Expense[] | undefined
+  expenses: (Expense | null)[] | undefined
 }
 
 export const ExpenseTable = ({ expenses }: ExpenseTableProps) => {
@@ -20,10 +20,10 @@ export const ExpenseTable = ({ expenses }: ExpenseTableProps) => {
       <TableBody>
         {
           expenses && expenses.map(expense => (
-            <TableRow key={expense.id}>
-              <TableCell className="text-normal font-medium">{categories.find(category => category.value === expense.category)?.title}</TableCell>
-              <TableCell>{expense.amount}</TableCell>
-              <TableCell>{expense.description}</TableCell>
+            <TableRow key={expense?.id}>
+              <TableCell className="text-normal font-medium">{categories.find(category => category.value === expense?.category)?.title}</TableCell>
+              <TableCell>{expense?.amount}</TableCell>
+              <TableCell>{expense?.description}</TableCell>
             </TableRow>
           ))
         }

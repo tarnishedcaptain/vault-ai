@@ -1,0 +1,25 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+input CreateExpenseInput {
+  amount: String!
+  category: String!
+  description: String
+}
+
+type Expense {
+  amount: String
+  category: String
+  description: String
+  id: ID!
+}
+
+type Mutation {
+  createExpense(input: CreateExpenseInput!): Expense
+}
+
+type Query {
+  expenses: [Expense]
+}
