@@ -1,4 +1,4 @@
-import { Calendar, Home, Inbox, Search, Settings } from "lucide-react"
+import { Calendar, Home, BookOpen, Search, Settings } from "lucide-react"
 import { Link } from "@tanstack/react-router"
 
 import {
@@ -12,7 +12,6 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 
-// Menu items.
 const items = [
   {
     title: "Home",
@@ -20,9 +19,9 @@ const items = [
     icon: Home,
   },
   {
-    title: "Inbox",
-    url: "/inbox",
-    icon: Inbox,
+    title: "Categories",
+    url: "/categories",
+    icon: BookOpen,
   },
   {
     title: "Calendar",

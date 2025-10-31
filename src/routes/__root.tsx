@@ -7,7 +7,9 @@ export const Route = createRootRoute({
   component: () => (
     <SidebarProvider>
       <AppSidebar />
-      <Outlet />
+      <div className='p-4 w-full'>
+        <Outlet />
+      </div>
       <TanStackRouterDevtools />
     </SidebarProvider>
   ),

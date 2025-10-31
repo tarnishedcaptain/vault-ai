@@ -7,7 +7,10 @@ export const GET_EXPENSES = graphql(`
       id
       description
       amount
-      category
+      category {
+        id
+        name
+      }
     }
   }
 `)

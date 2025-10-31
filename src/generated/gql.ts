@@ -14,14 +14,18 @@ import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/
  * Learn more about it here: https://the-guild.dev/graphql/codegen/plugins/presets/preset-client#reducing-bundle-size
  */
 type Documents = {
-    "\n  fragment ExpenseFields on Expense {\n    id\n    description\n    amount\n    category\n  }\n": typeof types.ExpenseFieldsFragmentDoc,
+    "\n  fragment CategoryFields on Category {\n    id\n    name\n    description\n  }\n": typeof types.CategoryFieldsFragmentDoc,
+    "\n  fragment ExpenseFields on Expense {\n    id\n    description\n    amount\n    category {\n      id\n      name\n    }\n  }\n": typeof types.ExpenseFieldsFragmentDoc,
     "\n  mutation CreateExpense($input: CreateExpenseInput!) {\n    createExpense(input: $input) {\n      ...ExpenseFields\n    }\n  }\n": typeof types.CreateExpenseDocument,
-    "\n  query GetExpenses {\n    expenses {\n      __typename\n      id\n      description\n      amount\n      category\n    }\n  }\n": typeof types.GetExpensesDocument,
+    "\n  query GetCategories {\n    categories {\n      __typename\n      id\n      name\n      description\n    }\n  }\n": typeof types.GetCategoriesDocument,
+    "\n  query GetExpenses {\n    expenses {\n      __typename\n      id\n      description\n      amount\n      category {\n        id\n        name\n      }\n    }\n  }\n": typeof types.GetExpensesDocument,
 };
 const documents: Documents = {
-    "\n  fragment ExpenseFields on Expense {\n    id\n    description\n    amount\n    category\n  }\n": types.ExpenseFieldsFragmentDoc,
+    "\n  fragment CategoryFields on Category {\n    id\n    name\n    description\n  }\n": types.CategoryFieldsFragmentDoc,
+    "\n  fragment ExpenseFields on Expense {\n    id\n    description\n    amount\n    category {\n      id\n      name\n    }\n  }\n": types.ExpenseFieldsFragmentDoc,
     "\n  mutation CreateExpense($input: CreateExpenseInput!) {\n    createExpense(input: $input) {\n      ...ExpenseFields\n    }\n  }\n": types.CreateExpenseDocument,
-    "\n  query GetExpenses {\n    expenses {\n      __typename\n      id\n      description\n      amount\n      category\n    }\n  }\n": types.GetExpensesDocument,
+    "\n  query GetCategories {\n    categories {\n      __typename\n      id\n      name\n      description\n    }\n  }\n": types.GetCategoriesDocument,
+    "\n  query GetExpenses {\n    expenses {\n      __typename\n      id\n      description\n      amount\n      category {\n        id\n        name\n      }\n    }\n  }\n": types.GetExpensesDocument,
 };
 
 /**
@@ -41,7 +45,11 @@ export function graphql(source: string): unknown;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  fragment ExpenseFields on Expense {\n    id\n    description\n    amount\n    category\n  }\n"): (typeof documents)["\n  fragment ExpenseFields on Expense {\n    id\n    description\n    amount\n    category\n  }\n"];
+export function graphql(source: "\n  fragment CategoryFields on Category {\n    id\n    name\n    description\n  }\n"): (typeof documents)["\n  fragment CategoryFields on Category {\n    id\n    name\n    description\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  fragment ExpenseFields on Expense {\n    id\n    description\n    amount\n    category {\n      id\n      name\n    }\n  }\n"): (typeof documents)["\n  fragment ExpenseFields on Expense {\n    id\n    description\n    amount\n    category {\n      id\n      name\n    }\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
@@ -49,7 +57,11 @@ export function graphql(source: "\n  mutation CreateExpense($input: CreateExpens
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
-export function graphql(source: "\n  query GetExpenses {\n    expenses {\n      __typename\n      id\n      description\n      amount\n      category\n    }\n  }\n"): (typeof documents)["\n  query GetExpenses {\n    expenses {\n      __typename\n      id\n      description\n      amount\n      category\n    }\n  }\n"];
+export function graphql(source: "\n  query GetCategories {\n    categories {\n      __typename\n      id\n      name\n      description\n    }\n  }\n"): (typeof documents)["\n  query GetCategories {\n    categories {\n      __typename\n      id\n      name\n      description\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query GetExpenses {\n    expenses {\n      __typename\n      id\n      description\n      amount\n      category {\n        id\n        name\n      }\n    }\n  }\n"): (typeof documents)["\n  query GetExpenses {\n    expenses {\n      __typename\n      id\n      description\n      amount\n      category {\n        id\n        name\n      }\n    }\n  }\n"];
 
 export function graphql(source: string) {
   return (documents as any)[source] ?? {};

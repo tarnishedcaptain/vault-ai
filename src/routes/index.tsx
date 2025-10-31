@@ -1,25 +1,31 @@
 import { ExpenseTable } from '../components/expense-table.tsx'
 import { ExpenseForm, ExpenseFormSchema, type ExpenseFormValues } from '../components/expense-form.tsx'
-import { createFileRoute, useRouter } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery } from '@apollo/client/react'
 import { GET_EXPENSES } from '../graphql/queries/expense.query.ts'
 import { CREATE_EXPENSE } from '../graphql/mutations/expense.mutation.ts';
+import { GET_CATEGORIES } from '../graphql/queries/category.query.ts';
 
 export const Route = createFileRoute('/')({
   component: Index,
 })
 
 function Index() {
-  const router = useRouter();
   const { data: expenseData } = useQuery(GET_EXPENSES);
-  const [createExpense] = useMutation(CREATE_EXPENSE)
+  const { data: categoriesData } = useQuery(GET_CATEGORIES);
+
+  const [createExpense] = useMutation(CREATE_EXPENSE, {
+    refetchQueries: [
+      { query: GET_EXPENSES }
+    ]
+  })
 
   const form = useForm<ExpenseFormValues>({
     resolver: zodResolver(ExpenseFormSchema),
     defaultValues: {
-      category: '',
+      categoryId: '',
       description: '',
       amount: ''
     },
@@ -29,15 +35,14 @@ function Index() {
     await createExpense({
       variables: {
         input: {
-          category: values.category,
+          categoryId: values.categoryId,
           amount: values.amount,
           description: values.description
         }
-
       }
     })
 
-    await router.invalidate();
+    form.reset();
   }
 
   return (
@@ -49,6 +54,7 @@ function Index() {
         <ExpenseForm
           form={form}
           submit={submitHandler}
+          categories={categoriesData?.categories ?? []}
         />
       </div>
     </div>

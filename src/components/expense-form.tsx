@@ -1,15 +1,14 @@
 import { Input } from './ui/input';
 import { Button } from './ui/button';
 import { Form } from './ui/form';
-import { categories } from "@/constants";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-
 import * as z from "zod";
 import { type UseFormReturn } from 'react-hook-form';
 import { FormControl, FormField, FormItem } from './ui/form';
+import type { Category } from '../../../vault-backend/src/types/graphql';
 
 export const ExpenseFormSchema = z.object({
-  category: z.string().nonempty(),
+  categoryId: z.string().nonempty(),
   description: z.string(),
   amount: z.string()
 });
@@ -19,15 +18,16 @@ export type ExpenseFormValues = z.infer<typeof ExpenseFormSchema>
 export interface ExpenseFormProps {
   form: UseFormReturn<ExpenseFormValues>
   submit: (values: ExpenseFormValues) => void
+  categories: Category[]
 }
 
-export const ExpenseForm = ({ form, submit }: ExpenseFormProps) => {
+export const ExpenseForm = ({ form, submit, categories }: ExpenseFormProps) => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(submit)} className='flex w-full gap-2'>
         <FormField
           control={form.control}
-          name="category"
+          name="categoryId"
           render={({ field }) => (
             <FormItem>
               <FormControl>
@@ -38,14 +38,13 @@ export const ExpenseForm = ({ form, submit }: ExpenseFormProps) => {
                   <SelectContent>
                     {
                       categories.map(category => (
-                        <SelectItem key={category.title} value={category.value}>{category.title}</SelectItem>
+                        <SelectItem key={category.name} value={category.id}>{category.name}</SelectItem>
                       ))
                     }
                   </SelectContent>
                 </Select>
               </FormControl>
             </FormItem>
-
           )}
         />
 
@@ -82,7 +81,7 @@ export const ExpenseForm = ({ form, submit }: ExpenseFormProps) => {
           )}
         />
 
-        <Button>
+        <Button type='submit'>
           Save
         </Button>
       </form>

@@ -5,6 +5,9 @@ export const EXPENSE_FIELDS = graphql(`
     id
     description
     amount
-    category
+    category {
+      id
+      name
+    }
   }
 `);
